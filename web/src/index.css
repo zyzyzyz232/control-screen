@@ -1,0 +1,91 @@
+:root {
+  /* 教学风 · 浅色（默认）：教室明亮环境、投影友好 */
+  --color-bg-base: #e4eaf2;
+  --color-bg-elevated: #f0f4f9;
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-muted: rgba(255, 255, 255, 0.96);
+  --color-code-bg: rgba(0, 0, 0, 0.06);
+  --color-fill-muted: rgba(0, 0, 0, 0.045);
+
+  --color-border-subtle: rgba(0, 0, 0, 0.09);
+  --color-border-strong: rgba(0, 0, 0, 0.14);
+
+  --color-text-primary: #141c26;
+  --color-text-secondary: #3a4a5c;
+  --color-text-muted: #5c6c7d;
+
+  --color-accent: #0b63d6;
+  --color-accent-soft: rgba(11, 99, 214, 0.1);
+  --color-accent-border: rgba(11, 99, 214, 0.32);
+  --color-accent-hover: rgba(11, 99, 214, 0.16);
+
+  --color-success: #1a7f36;
+  --color-success-soft: rgba(26, 127, 54, 0.14);
+  --color-success-border: rgba(26, 127, 54, 0.42);
+  --color-success-hover: rgba(26, 127, 54, 0.18);
+  --color-warning: #9a6b00;
+  --color-warning-soft: rgba(154, 107, 0, 0.14);
+  --color-warning-border: rgba(154, 107, 0, 0.35);
+  --color-danger: #c41e1e;
+  --color-danger-soft: rgba(196, 30, 30, 0.1);
+  --color-danger-border: rgba(196, 30, 30, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-video: 0 8px 28px rgba(0, 0, 0, 0.12);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  --font-display: clamp(2.25rem, 5.5vw, 3.75rem);
+  --font-title: clamp(1.05rem, 2.2vw, 1.4rem);
+  --font-body: clamp(0.95rem, 1.5vw, 1.1rem);
+  /* 教学场景动效：单次过渡约 200ms，无循环装饰动画 */
+  --transition-fast: 0.2s ease;
+
+  /* 兼容旧变量 */
+  --dash-bg: var(--color-bg-base);
+  --dash-text: var(--color-text-primary);
+  --ui-font: system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--ui-font);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: none;
+  text-align: initial;
+}
+
+button,
+input {
+  font: inherit;
+}

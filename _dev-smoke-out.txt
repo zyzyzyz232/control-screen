@@ -1,0 +1,28 @@
+
+> dev
+> concurrently -n relay,web -c cyan,magenta "npm --prefix server run dev" "npm --prefix web run dev"
+
+[web] 
+[web] > web@0.0.0 dev
+[web] > vite
+[web] 
+[relay] 
+[relay] > training-relay@1.0.0 dev
+[relay] > tsx watch src/index.ts
+[relay] 
+[web] Port 5173 is in use, trying another one...
+[web] 14:23:17 [vite] (client) Re-optimizing dependencies because vite config has changed
+[web] 
+[web]   VITE v8.0.3  ready in 474 ms
+[web] 
+[web]   ➜  Local:   http://localhost:5174/
+[web]   ➜  Network: http://26.130.159.188:5174/
+[web]   ➜  Network: http://10.112.149.184:5174/
+[web]   ➜  Network: http://192.168.213.1:5174/
+[web]   ➜  Network: http://192.168.117.1:5174/
+[web]   ➜  Network: http://172.23.224.1:5174/
+[relay] [relay] WebSocket listening on 0.0.0.0:3456 (e.g. ws://localhost:3456 or ws://<LAN-IP>:3456)
+[web] 14:35:53 [vite] .env.development changed, restarting server...
+[web] 14:35:53 [vite] server restarted.
+[relay] npm --prefix server run dev exited with code 1073807364
+[web] npm --prefix web run dev exited with code 1073807364

@@ -1,0 +1,10 @@
+{
+  "name": "demo-training",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n relay,web -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix web run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

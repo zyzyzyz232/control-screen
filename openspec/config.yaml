@@ -1,0 +1,36 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+context: |
+  项目与领域
+  - 名称：demo-training（根 package.json：`demo-training`）。
+  - 场景：教学/培训会话——**大屏端（display）** 展示内容，**手机端（mobile）** 遥控计划、计时、媒体与叠加层；会话状态在 **WebSocket 中继服务** 上为权威，两端通过中继同步。
+  - 路由（web）：`/` 首页；`/display` 大屏；`/remote` 遥控。中继角色：`display` | `mobile`。
+  - 产品/规范文档：OpenSpec 位于 `openspec/`，主规格为中文（如 `mobile-remote-ui`、`training-big-screen`、`remote-session` 等）；新增或修改行为时应与现有 spec 术语一致。
+
+  仓库结构
+  - `web/`：前端应用（Vite + React）。
+  - `server/`：中继服务（Node + `ws`），默认端口 `PORT` 未设置时为 **3456**。
+  - `shared/`：前后端共享类型与逻辑——`protocol.ts`（ClientToServer / ServerToClient）、`session.ts`、`stateLogic.ts`；协议消息为 JSON；命令经 `parseWireCommand` / `applyCommand` 等在服务端应用。
+
+  技术栈
+  - 语言：TypeScript（约 5.9）。
+  - 前端：`web/` — React 19、react-router-dom 7、Vite 8、Zustand；ESM（`"type": "module"`）。构建：`tsc -b && vite build`；开发：`vite`。
+  - 后端：`server/` — Node，`ws` WebSocket；开发用 `tsx watch`；构建 `tsc`。
+  - 根目录：`concurrently` 同时启动 `npm --prefix server run dev` 与 `npm --prefix web run dev`（脚本名 `dev`）。
+
+  代码与工程规范
+  - Lint：`web/` 使用 ESLint 9 扁平配置（`eslint.config.js`），`typescript-eslint` recommended、React Hooks、React Refresh（Vite）；忽略 `dist`；浏览器 globals。
+  - 风格：与现有文件一致——函数/组件命名、类型优先、`shared` 中集中协议与状态机逻辑，避免在多处重复约定。
+  - 字符串与用户可见文案：规格与 UI 可混用中文；服务端错误消息已有中文示例（如 join 相关）。
+  - 环境：真实可运行环境；本地开发默认中继与前端并行。
+
+# Per-artifact rules (optional)
+rules:
+  proposal:
+    - 与 openspec 中已有 change 结构一致：proposal.md、design.md、tasks.md、specs/<capability>/spec.md。
+    - 领域术语与 `openspec/specs/` 及 `shared/` 中的命名保持一致（房间、角色、命令、SessionState 等）。
+  tasks:
+    - 任务应可执行、可勾选；涉及协议或权威状态时优先改 `shared/` + `server/`，前端改 `web/`。
+    - 大屏与手机行为分属不同 capability 时，在对应 spec 下分别写需求与场景。
